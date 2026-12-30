@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klickzähler</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#edf2ed;color:#153932;font:16px system-ui}
+main{width:min(90vw,380px);text-align:center;background:#fff;padding:36px;border-radius:32px;box-shadow:0 18px 60px #193b3012}
+small{font-weight:700;letter-spacing:3px;color:#52756b}
+h1{font-size:24px;margin:12px 0}
+output{display:block;font:bold 84px/1.8 system-ui;overflow:auto}
+div{display:flex;gap:14px}
+button{border:none;cursor:pointer;background:#eaf1ee;color:inherit;border-radius:18px;font:500 36px system-ui;flex:1;height:72px;touch-action:manipulation}
+#plus{background:#145747;color:white}
+button:active{transform:scale(.96)}
+#reset{font-size:15px;height:44px;background:white;margin-top:18px;text-decoration:underline;text-underline-offset:4px}
+</style>
+<main>
+<small>WEB APP / 01</small>
+<h1>Klickzähler</h1>
+<output id="count">0</output>
+<div>
+<button id="minus" aria-label="Eins abziehen">−</button>
+<button id="plus" aria-label="Eins hinzufügen">+</button>
+</div>
+<button id="reset">Zurücksetzen</button>
+</main>
+<script>
+const display = document.querySelector('#count')
+let count = 0
+function show(value) {
+  count = value
+  display.textContent = count
+}
+document.querySelector('#plus').onclick = () => show(count + 1)
+document.querySelector('#minus').onclick = () => show(count - 1)
+document.querySelector('#reset').onclick = () => show(0)
+</script>
+</html>
